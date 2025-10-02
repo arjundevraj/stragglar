@@ -1,9 +1,9 @@
 ## StragglAR
-StragglAR is a novel AllReduce algorithm for multi-GPU environments with a persistent straggler.
+StragglAR is a novel AllReduce algorithm for multi-GPU environments with stragglers.
 Specifically, the multi-GPU environment should have a homogeneous topology and enable any-to-any 
 connectivity, such as today's popular NVSwitched multi-GPU servers. StragglAR can outperform 
 Ring AllReduce, both theoretically (in communication complexity) and practically, 
-in these environments when there is a persistent straggler GPU.
+in these environments when there is a straggler GPU.
 
 ![StragglAR](stragglar.png)
 
@@ -38,12 +38,12 @@ To obtain the simulation results using the analytical model:
 - Run: `python simulation.py`
 
 ## Paper
-Find our paper on ArXiv: [Accelerating AllReduce with a Persistent Straggler](https://arxiv.org/abs/2505.23523)!
+Find our paper on ArXiv: [Efficient AllReduce with Stragglers](https://arxiv.org/abs/2505.23523)!
 
 If you use our code or algorithm, please cite us:
 ```
-@misc{devraj2025accelerating,
-      title={Accelerating AllReduce with a Persistent Straggler}, 
+@misc{devraj2025efficient,
+      title={Efficient AllReduce with Stragglers}, 
       author={Arjun Devraj and Eric Ding and Abhishek Vijaya Kumar and Robert Kleinberg and Rachee Singh},
       year={2025},
       eprint={2505.23523},
