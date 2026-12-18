@@ -1,54 +1,81 @@
-## StragglAR
-StragglAR is a novel AllReduce algorithm for multi-GPU environments with stragglers.
-Specifically, the multi-GPU environment should have a homogeneous topology and enable any-to-any 
-connectivity, such as today's popular NVSwitched multi-GPU servers. StragglAR can outperform 
-Ring AllReduce, both theoretically (in communication complexity) and practically, 
-in these environments when there is a straggler GPU.
+# LEAP/StragglAR: Near-Optimal AllReduce under Temporal Asymmetry
 
-![StragglAR](stragglar.png)
+Artifact evaluation (AE) package for the paper. It contains the LEAP schedule synthesizer, the CUDA executor for LEAP and the
+baselines, the PyTorch/torchtitan integration with the control plane, the benchmark drivers, and the measured data
+with the scripts that produce the paper's figures and tables. The GPU experiments need 8-GPU NVLink nodes; their
+data is included, and everything else runs on a CPU.
 
-## Usage
-The following instructions are for files in the `stragglar/` subdirectory. Other subdirectories like `motivation/` (Section 2 experiments, to come) and `implementation/` (end-to-end experiments for distributed ML training, in Appendix F) have their own READMEs. In our experiments, we use CUDA version 12.4 and replicate with multiple different NCCL version, but other CUDA and NCCL versions should be compatible.
+## Layout
 
-Install requirements:
+```
+getting_started.sh        CPU-only check of the artifact
+code/
+  synthesizer_pow2.py     schedule synthesis, n a power of two
+  synthesizer_nonpow2.py  schedule synthesis, even n
+  lazy/, lazy-h200/       CUDA executor and microbenchmark, A100 (sm_80) and H200 (sm_90a) builds
+  reducescatter.cu        ReduceScatter timing (Fig. 9)
+  legacy_nccl/            4-GPU executor (Fig. 13)
+  multinode/, mscclpp/    multi-node executor (Fig. 14)
+implementation/
+  torch_ext/              PyTorch extension with the single-node control plane (Table 2)
+  torch_ext_multinode/    same, with the multi-node control plane
+e2e/                      torchtitan integration and training runs (Table 2, Fig. 3)
+tools/                    schedule checkers
+paper_data/               measured data, plotting and analysis scripts, the paper's figure PDFs
+```
+
+Names in code and data:
+
+| Paper | Code | Data |
+|---|---|---|
+| LEAP | `stragglar` | `js` |
+| Broadcast | `direct` | `direct` |
+| Pipelined Broadcast | `direct_sag` | `direct_sag` |
+| MSCCL AllPairs | `allpairs` | `allpairs` |
+| Ring, RHD | `ring`, `rhd` | `ring`, `rhd` |
+
+## Getting started (no GPU)
+
+Requirements: Python 3 and a C++17 compiler.
+
 ```bash
-conda create -n stragglar python=3.10 -y
-conda activate stragglar
 pip install -r requirements.txt
+bash getting_started.sh
 ```
 
-To synthesize schedules for power-of-2 number of GPUs (n):
-- Run: `python synthesizer_pow2.py <n>` where n is the number of GPUs
+Each step prints `PASS` or `FAIL`, and the run ends with `ALL CHECKS PASSED`. Logs go to `out/`.
 
-To synthesize schedules for a non-power-of-2, even number of GPUs (n):
-- Run: `python synthesizer_nonpow2.py <n>` where n is the number of GPUs
+| Step | Checks |
+|---|---|
+| `schedcheck_a100`, `schedcheck_h200` | The executor's schedules are correct AllReduces, deadlock-free, and LEAP has the paper's structure for every straggler position |
+| `synthesizer` | Synthesized schedules are correct; powers of two take n + log₂n − 2 rounds |
+| `e2e_simulation` | Recomputes the α-β inputs of Figs. 15–16 |
+| `table2` | Recomputes Table 2 and the control-plane latency |
+| `raw_data` | Regenerates the plotted microbenchmark CSVs from the raw executor output |
+| `paper_claims` | Recomputes the numbers quoted in the text |
+| `figures` | Regenerates all data figures into `out/figures/` (paper versions: `paper_data/figures/`) |
 
-To compile AllReduce for 4 GPUs:
-- Compile AllReduce: `nvcc -diag-suppress=177 -I${NCCL_HOME}/include -L${NCCL_HOME}/lib -lnccl  -o allreduce allreduce_4GPU.cu -std=c++17`
+`paper_data/README.md` maps each figure and table to its data and script.
 
-To compile AllReduce for 8 GPUs:
-- Compile AllReduce: `nvcc -diag-suppress=177 -I${NCCL_HOME}/include -L${NCCL_HOME}/lib -lnccl  -o allreduce allreduce_8GPU.cu -std=c++17`
+## Running the GPU experiments
 
-To run AllReduce: 
-- `./allreduce <NUM_BYTES> <ALG> <ITERS> <DELAY>` where NUM_BYTES is the buffer size in bytes, ALG is one of ['stragglar', 'ring', 'rhd', 'direct'] (i.e., [StragglAR, Ring, Recursive Halving and Doubling, Direct]), and delay is the straggler delay time in ms (-1 means we ignore the concept of delay and assume the pre-work, either ReduceScatter for StragglAR or AllReduce for Direct, has already completed)
+New runs write to new directories.
 
-We are still working on a custom compiler to automate the translation from synthesized schedules to `ncclSend()`/`ncclRecv()` calls for values of n besides those we provide here (4 and 8) &mdash; stay tuned for updates! For now, it must be done manually or by prompting an LLM with the synthesizer outputs. Finally, information on how to swap rank n-1 and the real straggler can be found in the `implementation/` subdirectory.
+| Experiment | Command | Hardware |
+|---|---|---|
+| Microbenchmark (Fig. 8) | `MACHINE=A100 bash paper_data/scripts/run_ar_benchmark.sh` (or `MACHINE=H200`); the paper's settings are in the script's header | 8-GPU NVSwitch node |
+| Channel sweep (Fig. 12) | `MACHINE=A100 bash paper_data/scripts/run_channel_sweep.sh` | 8-GPU NVSwitch node |
+| ReduceScatter (Fig. 9) | `cd paper_data/scripts && bash rs-profiler.sh` (build command in the script) | 8-GPU node |
+| 4-GPU node (Fig. 13) | `cd paper_data/scripts && bash run_scaling.sh && bash run_delay.sh` (setup in `run_scaling.sh`) | 4 NVLink-connected A100s |
+| Multi-node (Fig. 14) | see `code/multinode/README.md` | 4 hosts × 2 GPUs, RDMA NICs |
+| Training (Table 2, Fig. 3) | see `e2e/README.md` | 8×H200 (Fig. 3 also 8×A100) |
 
-To obtain the simulation results using the analytical model:
-- Run: `python simulation.py`
+Compare a new microbenchmark run with the paper:
+`python3 paper_data/scripts/check_claims.py --a100 <dir> --h200 <dir>`, and plot it with
+`python3 paper_data/scripts/ar_benchmark_plots.py <dir> out/run.pdf`.
 
-## Paper
-Find our paper on ArXiv: [Efficient AllReduce with Stragglers](https://arxiv.org/abs/2505.23523)!
+The executor runs 8 ranks with the n = 8 schedules in `code/lazy/schedules.h` (n = 4 in `code/legacy_nccl`).
 
-If you use our code or algorithm, please cite us:
-```
-@misc{devraj2025efficient,
-      title={Efficient AllReduce with Stragglers}, 
-      author={Arjun Devraj and Eric Ding and Abhishek Vijaya Kumar and Robert Kleinberg and Rachee Singh},
-      year={2025},
-      eprint={2505.23523},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2505.23523}, 
-}
-```
+## License
+
+MIT; see `LICENSE`.

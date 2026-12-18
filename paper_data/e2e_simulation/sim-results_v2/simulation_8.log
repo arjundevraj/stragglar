@@ -1,0 +1,116 @@
+8
+..//build/examples/cpp/Transformersim/transformersim -ll:gpu 1 -ll:cpu 1 -ll:zsize 39000 -ll:fsize 80000 -ll:util 4 -dm:memoize --num-layers 12 --sequence-length 64 --hidden-size 1024 --num-heads 16 --batch-size 16 --interface-bandwidth 2400 --inter-gpu-bandwidth 2400 --gpu-dram-bandwidth 256 --network-latency 1 --net-opt 1 --nsimnode 8 --search-budget 4000 --enable-propagation --node-degree 8 --taskgraph taskgraph.fbuf --simulator-workspace-size 41474836480 --topology fc --pc-file ..//straggler_eval/pc.log --comm-times-file ..//straggler_eval/parsed_comms_topo.log
+[0 - 7ff7f7874000]    0.113494 {3}{Mapper}: No strategy file provided. Use default data parallelism.
+[0 - 7ff7f7874000]    0.113599 {3}{Mapper}: No strategy file provided. Use default data parallelism.
+[0 - 7ff7f7874000]    0.114270 {3}{TransformerSim}: batchSize(16) workersPerNodes(1) numNodes(1)
+[0 - 7ff7f7874000]    0.114272 {3}{TransformerSim}: Hidden Size(4096)
+[0 - 7ff7f7874000]    0.114273 {3}{TransformerSim}: Embedding Vocab Size(512)
+[0 - 7ff7f7874000]    0.114274 {3}{TransformerSim}: Number of Heads(16)
+[0 - 7ff7f7874000]    0.114274 {3}{TransformerSim}: Number of Layers(12)
+[0 - 7ff7f7874000]    0.114275 {3}{TransformerSim}: Sequence Length(64)
+workSpaceSize (25600 MB)
+ndim(3) dims[1 1 8 0]
+USING REPLAY SIMULATOR
+Creating machine model
+num_nodes = 8 num_gpus_per_node = 1
+Creating replay simulator
+Setting up cuda streams
+Simulating by replaying
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_rhd_d0-0.log
+Calculating local measurement for: MultiHeadAttention_409616:3-1-1-8
+[Measure MultiHeadAttention] query(2 64 4096) key(2 64 4096) value(2 64 4096) output(2 64 4096)forward_time(0.2552) backward_time(0.5104)
+Calculating local measurement for: ElementBinary_31:3-1-1-8
+[Measure Elewise Binary] name(Add_101) num_elements(524288) forward_time(0.0055) backward_time(0.0110)
+Calculating local measurement for: Dense_4096_4096:3-1-1-8
+[Measure Linear] name(Dense_102) in(128 4096) out(128 4096) forward_time(0.2676) backward_time(0.5174)
+Calculating local measurement for: Dense_4096_1:3-1-1-8
+[Measure Linear] name(Dense_220) in(128 4096) out(128 1) forward_time(0.0095) backward_time(0.0178)
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 86.450456 ..//straggler_eval/bert_8/a07_time_rhd_d0-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_rhd_d0-5.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 137.161616 ..//straggler_eval/bert_8/a07_time_rhd_d0-5.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_rhd_d1-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 202.306192 ..//straggler_eval/bert_8/a07_time_rhd_d1-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_rhd_d2-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 336.306192 ..//straggler_eval/bert_8/a07_time_rhd_d2-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_rhd_d5-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 738.306192 ..//straggler_eval/bert_8/a07_time_rhd_d5-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_ring_d0-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 86.255137 ..//straggler_eval/bert_8/a07_time_ring_d0-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_ring_d0-5.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 137.889616 ..//straggler_eval/bert_8/a07_time_ring_d0-5.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_ring_d1-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 203.056592 ..//straggler_eval/bert_8/a07_time_ring_d1-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_ring_d2-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 337.056592 ..//straggler_eval/bert_8/a07_time_ring_d2-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_ring_d5-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 739.056592 ..//straggler_eval/bert_8/a07_time_ring_d5-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_stragglar_d0-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 95.612590 ..//straggler_eval/bert_8/a07_time_stragglar_d0-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_stragglar_d0-5.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 125.052955 ..//straggler_eval/bert_8/a07_time_stragglar_d0-5.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_stragglar_d1-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 190.205869 ..//straggler_eval/bert_8/a07_time_stragglar_d1-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_stragglar_d2-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 324.205869 ..//straggler_eval/bert_8/a07_time_stragglar_d2-0.log
+[LOG]: Simulating runtime for comm file: ..//straggler_eval/bert_8/a07_time_stragglar_d5-0.log
+Done parsing layers
+Done adding all reduce tasks
+Done adding l2l tasks
+Simulating runtime now
+[LOG]: RUNTIME 726.205869 ..//straggler_eval/bert_8/a07_time_stragglar_d5-0.log

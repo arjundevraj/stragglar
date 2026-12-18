@@ -1,0 +1,7 @@
+sizes=268435456,1073741824,2147483648
+channel_list=24 32 48 64
+algs=ring,rhd,allpairs,direct,direct_sag,js
+iters=50
+machine=A100
+delay_optimistic=ideal
+delay_with_delay=10.68

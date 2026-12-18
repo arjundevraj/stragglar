@@ -1,0 +1,28 @@
+{
+ "runs": "the H200 runs in paper_data/e2e_training and paper_data/control_plane_latency",
+ "node": "8x NVIDIA H200 (NVLink, 143 GB), 212 CPU cores",
+ "driver": "580.159.03",
+ "python": "3.12.3",
+ "torch": "2.14.0+cu130",
+ "torch_cuda_runtime": "13.0",
+ "cudnn": 92400,
+ "nccl": "2.30.7",
+ "nvcc_for_extension": "Cuda compilation tools, release 13.0, V13.0.88",
+ "extension_arch": "sm_90",
+ "extension_dir": "implementation/torch_ext",
+ "torchtitan_commit": "56a721b649a9f2e343d9e67deef6958b53acb2dd",
+ "torchao": "0.18.0",
+ "tyro": "1.0.16",
+ "triton": "3.8.0",
+ "numpy": "2.5.3",
+ "ninja": "1.13.2",
+ "nvidia_pip_packages": {
+  "nvidia-nccl-cu13": "2.30.7",
+  "nvidia-cudnn-cu13": "9.24.0.43",
+  "nvidia-cublas": "13.1.1.3",
+  "nvidia-cuda-runtime": "13.0.96",
+  "nvidia-cusparselt-cu13": "0.8.1",
+  "nvidia-nvshmem-cu13": "3.4.5"
+ },
+ "env_common": "NCCL_NVLS_ENABLE=0 STRAGGLAR_CHANNELS=64 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True --debug.seed 1"
+}

@@ -1,0 +1,13 @@
+{
+ "_comment": "Per-run critical-delay threshold in ms, used to select the steps for the starred columns of Table 2. Threshold = 0.62 x t_RS, where t_RS = (6/7) N / (335 GB/s) is the 7-rank ReduceScatter time of an N-byte AllReduce on the H200. Bulk runs: N = the whole fp32 gradient (e.g. Llama-3-8B: 32.1 GB, so 0.62 x 82.2 ms = 51 ms).",
+ "sl_bulk_llama3_8b": 51,
+ "sl_bulk_qwen3_8b": 52,
+ "sl_bulk_llama3_3b": 20,
+ "sl_bulk_qwen3_4b": 26,
+ "sl_ovl_llama3_8b": 2.2,
+ "sl_ovl_qwen3_8b": 2.0,
+ "sl_ovl_llama3_3b": 0.9,
+ "sl_ovl_qwen3_4b": 1.1,
+ "cp_bulk_llama3_8b": 51,
+ "cp_ovl_llama3_8b": 2.2
+}

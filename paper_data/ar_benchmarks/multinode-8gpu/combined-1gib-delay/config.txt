@@ -1,0 +1,7 @@
+world_size=8
+node_count=4
+ranks_per_node=2
+delay_tag=1GiB
+remote_transport=PortChannel/MSCCL++-RDMA
+local_transport=pinned-shared-host-memory
+prework=custom

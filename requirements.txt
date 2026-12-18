@@ -1,9 +1,5 @@
-torch
-transformers
-datasets
-accelerate
-bitsandbytes
-wandb
-peft
-deepspeed
-numpy
+# CPU-only checks and figures (tested with Python 3.11, numpy 2.4, pandas 2.2, matplotlib 3.11, networkx 3.6)
+numpy>=1.24
+pandas>=1.5
+matplotlib>=3.7
+networkx>=3.0
