@@ -1,6 +1,6 @@
-# LEAP/StragglAR: Near-Optimal AllReduce under Temporal Asymmetry
+# StragglAR/LEAP: Near-Optimal AllReduce under Temporal Asymmetry
 
-Artifact evaluation (AE) package for the paper. It contains the LEAP schedule synthesizer, the CUDA executor for LEAP and the
+This repo contains the StragglAR/LEAP schedule synthesizer, the CUDA executor for StragglAR/LEAP and the
 baselines, the PyTorch/torchtitan integration with the control plane, the benchmark drivers, and the measured data
 with the scripts that produce the paper's figures and tables. The GPU experiments need 8-GPU NVLink nodes; their
 data is included, and everything else runs on a CPU.
