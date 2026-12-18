@@ -34,9 +34,9 @@ Names in code and data:
 | MSCCL AllPairs | `allpairs` | `allpairs` |
 | Ring, RHD | `ring`, `rhd` | `ring`, `rhd` |
 
-## Getting started (no GPU)
+## Getting Started Instructions
 
-Requirements: Python 3 and a C++17 compiler.
+Requirements: Python 3 and a C++17 compiler; no GPU.
 
 ```bash
 pip install -r requirements.txt
@@ -55,9 +55,21 @@ Each step prints `PASS` or `FAIL`, and the run ends with `ALL CHECKS PASSED`. Lo
 | `paper_claims` | Recomputes the numbers quoted in the text |
 | `figures` | Regenerates all data figures into `out/figures/` (paper versions: `paper_data/figures/`) |
 
+## Detailed Instructions
+
+### From the included data (no GPU)
+
+```bash
+bash paper_data/scripts/make_figures.sh      # all figures -> out/figures/
+python3 paper_data/scripts/table2.py         # Table 2
+python3 paper_data/scripts/check_claims.py   # numbers in the text
+python3 paper_data/scripts/check_raw.py      # microbenchmark CSVs from raw/
+python3 tools/verify_schedule.py --all       # schedules, Figs. 6b and 11
+```
+
 `paper_data/README.md` maps each figure and table to its data and script.
 
-## Running the GPU experiments
+### GPU experiments
 
 New runs write to new directories.
 
